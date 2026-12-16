@@ -25,7 +25,7 @@ printf '%s\n' "$cmd" |
   grep -qiE -e "$ID_RE" &&
   block "AI identity in the command. Drop the override and commit with the developer's git config."
 
-has 'git( +[^;&|]*)? +commit|gh +pr ' && has "$MSG_RE" &&
+has 'git( +[^;&|]*)? +commit|gh +pr ' && has "$CMD_RE" &&
   block "AI attribution in the message. Remove the trailer or signature line and retry."
 
 if has 'git( +[^;&|]*)? +commit'; then

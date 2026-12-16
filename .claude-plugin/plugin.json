@@ -1,8 +1,15 @@
 {
   "name": "plainhand",
   "version": "0.1.0",
-  "description": "Keep AI-assisted code and commits in the developer's own name and style.",
-  "author": { "name": "Pouya Amani" },
+  "description": "Removes Claude attribution from commits and pull requests, keeps them under the developer's git identity, and matches the repository's code style.",
+  "author": {
+    "name": "Pouya Amani"
+  },
   "license": "MIT",
-  "icon": "./assets/icon.png"
+  "icon": "./assets/icon.png",
+  "homepage": "https://github.com/pouya1364/plainhand",
+  "repository": "https://github.com/pouya1364/plainhand",
+  "documentationUrl": "https://github.com/pouya1364/plainhand#readme",
+  "supportUrl": "https://github.com/pouya1364/plainhand/issues",
+  "privacyPolicyUrl": "https://github.com/pouya1364/plainhand/blob/main/PRIVACY.md"
 }

@@ -2,7 +2,6 @@
 # Rejects outgoing commits with AI identities or attribution, and claude/ branches.
 . "$(dirname "$0")/patterns.sh"
 
-remote=$1
 status=0
 while read -r _ lsha rref rsha; do
   # An all-zero local sha means the ref is being deleted.
@@ -14,10 +13,11 @@ while read -r _ lsha rref rsha; do
       status=1 ;;
   esac
 
+  # Commits already on any remote are not ours to reject, such as upstream bot commits.
   known=
   git cat-file -e "$rsha^{commit}" 2>/dev/null && known=$rsha
   oldest=
-  for c in $(git rev-list "$lsha" --not --remotes="$remote" $known); do
+  for c in $(git rev-list "$lsha" --not --remotes $known); do
     if git log -1 --format='%an <%ae>%n%cn <%ce>' "$c" | grep -qiE -e "$ID_RE" ||
        git log -1 --format=%B "$c" | grep -qiE -e "$MSG_RE"; then
       git log -1 --format='plainhand: %h  author %an <%ae>  committer %cn <%ce>  "%s"' "$c" >&2

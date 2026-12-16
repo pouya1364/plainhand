@@ -8,15 +8,14 @@ common=$(cd "$common" && pwd)
 dest="$common/plainhand-hooks"
 
 current=$(git config --path core.hooksPath || true)
-if [ -n "$current" ] && [ "$current" != "$dest" ]; then
-  git config plainhand.previousHooks "$current"
-elif [ -z "$current" ]; then
-  git config --unset plainhand.previousHooks || true
-fi
+case $current in
+  */plainhand-hooks) ;; # ours, possibly at the path the repo had before it was moved
+  '') git config --unset plainhand.previousHooks || true ;;
+  *) git config plainhand.previousHooks "$current" ;;
+esac
 prev=$(git config --path plainhand.previousHooks || echo "$common/hooks")
 case $prev in /*) ;; *) prev="$(git rev-parse --show-toplevel)/$prev" ;; esac
 
-rm -rf "$dest"
 mkdir -p "$dest"
 cp "$src/patterns.sh" "$dest/"
 cp "$src/commit-msg" "$dest/plainhand-commit-msg"

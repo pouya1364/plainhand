@@ -79,6 +79,33 @@ t 0 "install over core.hooksPath" $SH "$s/install-git-hooks.sh"
 git commit -q --allow-empty -m c
 t 0 "hook manager's hook still runs" test -f "$tmp/husky"
 
+msg() { printf "$1" > "$tmp/msg"; $SH "$s/commit-msg" "$tmp/msg"; cat "$tmp/msg"; }
+t 0 "commit-msg keeps a subject with a robot emoji" test "$(msg '\360\237\244\226 add bot\n\nbody\n')" = "$(printf 'add bot\n\nbody')"
+t 0 "commit-msg keeps prose about the address" test "$(msg 'fix filter\n\nMatch noreply@anthropic.com too.\n')" = "$(printf 'fix filter\n\nMatch noreply@anthropic.com too.')"
+
+git init -q --bare "$tmp/fork.git"; git remote add fork "$tmp/fork.git"
+git commit -q --allow-empty --author="dependabot[bot] <d@x.io>" -m "bump"
+git push -q --no-verify origin HEAD:main
+t 0 "pre-push accepts commits already on another remote" git push -q fork HEAD:main
+git commit -q --allow-empty -m "filter mail" -m "Match noreply@anthropic.com too."
+t 0 "pre-push accepts prose about the address" git push -q origin HEAD:main
+
+git config plainhand.identityPattern anthropic
+git config user.name "Claude Dupont"
+t 0 "identity pattern can be overridden" $SH "$s/check-identity.sh"
+git config --unset plainhand.identityPattern; git config user.name "Aida Talbot"
+
+touch .git/plainhand-hooks/post-merge
+t 0 "reinstall" $SH "$s/install-git-hooks.sh"
+t 0 "reinstall keeps hooks other tools added" test -f .git/plainhand-hooks/post-merge
+
+rm -f "$tmp/husky"; mv "$tmp/repo" "$tmp/moved"; cd "$tmp/moved" || exit 1
+t 0 "reinstall after moving the repo" $SH "$s/install-git-hooks.sh"
+git commit -q --allow-empty -m d
+t 0 "original hooks still run after the move" test -f "$tmp/husky"
+
+t 2 "audit: bad commit count is an error" $SH "$s/audit.sh" abc
+
 printf '// Step 1: load\nlog("\360\237\244\226")\n' > x.js
 t 1 "audit: findings" $SH "$s/audit.sh"
 cp "$tmp/log" "$tmp/findings"

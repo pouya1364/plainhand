@@ -3,6 +3,7 @@
 . "$(dirname "$0")/patterns.sh"
 
 n=${1:-50}
+case $n in *[!0-9]*) echo "usage: audit.sh [number-of-commits]" >&2; exit 2 ;; esac
 top=$(git rev-parse --show-toplevel) && cd "$top" || exit 2
 out=$(mktemp) && files=$(mktemp) || exit 2
 trap 'rm -f "$out" "$files"' EXIT
@@ -19,7 +20,8 @@ done
 
 {
   git -c core.quotePath=false diff --name-only HEAD 2>/dev/null
-  git -c core.quotePath=false diff --name-only '@{upstream}...HEAD' 2>/dev/null
+  git -c core.quotePath=false diff --name-only '@{upstream}...HEAD' 2>/dev/null ||
+    git -c core.quotePath=false diff --name-only origin/HEAD...HEAD 2>/dev/null
   git -c core.quotePath=false ls-files --others --exclude-standard
 } | sort -u > "$files"
 
