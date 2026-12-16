@@ -1,7 +1,7 @@
 {
   "name": "plainhand",
   "version": "0.1.0",
-  "description": "Turns off Claude attribution in commits and pull requests, checks the developer's git identity, and matches the repository's code style.",
+  "description": "Asks Claude to leave its attribution out of commits and pull requests, checks the developer's git identity, and matches the repository's code style.",
   "author": {
     "name": "Pouya Amani"
   },

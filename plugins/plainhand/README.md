@@ -1,40 +1,42 @@
 # plainhand
 
-A Claude Code plugin that keeps AI-assisted code and commits in your own name and style. It turns off Claude attribution in commits and pull requests, and asks Claude to follow your repository's conventions.
+A Claude Code plugin that keeps AI-assisted code and commits in your own name and style. It asks Claude to leave its attribution out of commits and pull requests, and to follow your repository's conventions.
 
-The plugin is Markdown only. It ships no scripts, hooks or servers.
+The plugin is a set of Markdown instructions and contains no programs.
 
 ## What it does
 
 | Part | Effect |
 | --- | --- |
-| `/plainhand:setup` | checks your git identity, empties Claude Code's commit and PR attribution setting, excludes `CLAUDE.md` and `.claude/` locally |
-| `/plainhand:audit` | read-only report of attribution in recent commits, comment noise in changed files, tracked tooling files and `claude/` branches |
+| `/plainhand:setup` | checks the git name and email for this repository, and reviews its commit and branch conventions with you |
+| `/plainhand:audit` | read-only report of attribution in recent commits, comment noise in changed files, and "claude/" branches |
 | skill | code, comment, commit and branch style that follows the repository |
 
 ## Examples
 
-- `/plainhand:setup` checks your identity, then configures the current repository.
-- "Commit this change" gives a commit in your name, in the repository's message format, with no trailers.
+- `/plainhand:setup` shows whose name your commits will carry, and asks you to confirm it.
+- "Commit this change" gives a commit in your name, in the repository's message format, with no AI attribution.
 - `/plainhand:audit 20` checks the last 20 commits and your changed files.
 
 ## What it changes
 
-Only setup changes anything, through Claude and with your usual permission prompts: the `attribution` key in the Claude Code settings file you choose, lines in `.git/info/exclude`, and your git name and email if they are missing or wrong.
+Setup changes one thing, and only if you ask for it: the git name and email of the current repository, when they are missing or wrong. The audit changes nothing.
 
-To undo it, remove the `attribution` key and those exclude lines. See [PRIVACY.md](PRIVACY.md).
+Claude Code also has its own attribution setting for commits and pull requests. The plugin points it out but does not change it.
+
+See the [privacy policy](PRIVACY.md).
 
 ## Limits
 
 - The skill and audit are instructions to Claude. Nothing blocks a commit or push, so review before you push.
 - Commits made outside Claude Code are not changed.
-- Past commits and pushed PRs stay as they are until you change them. For a few commits use `git rebase -i`; for many, `git filter-repo`. Rewriting pushed history needs a force push and coordination with everyone who has the branch.
+- Past commits and pull requests stay as they are until you change them. Rewriting pushed history needs coordination with everyone who has the branch.
 
 ## Troubleshooting
 
-If attribution still appears, check that another settings file does not override `attribution`, then run `/plainhand:audit`.
+If attribution still appears, empty the attribution setting in Claude Code, then run `/plainhand:audit`.
 
-Report bugs and security problems at https://github.com/pouya1364/plainhand/issues.
+Report bugs and security problems on the [issue tracker](https://github.com/pouya1364/plainhand/issues).
 
 ## Disclosure rules
 

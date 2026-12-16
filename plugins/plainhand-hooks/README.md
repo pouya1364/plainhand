@@ -11,7 +11,7 @@ Everything is POSIX shell in `scripts/`. Nothing is downloaded and the scripts m
 | Claude Code hook | runs around every Bash call Claude makes; blocks commit, push and PR commands carrying an AI identity or attribution, and checks the commit afterwards |
 | `commit-msg` | strips AI trailers, signature lines and robot emoji, including from commits made outside Claude |
 | `pre-push` | rejects AI authors, committers, attribution and `claude/` branches |
-| `/plainhand-hooks:setup` | checks your identity and installs the two git hooks in the current repository |
+| `/plainhand-hooks:setup` | checks your identity, empties the `attribution` key in the Claude Code settings file you choose, adds `CLAUDE.md` and `.claude/` to `.git/info/exclude`, and installs the two git hooks in the current repository |
 | `/plainhand-hooks:audit` | scripted, read-only audit |
 
 Human `Co-Authored-By` trailers are kept. The Claude Code hook is active as soon as the plugin is enabled; the git hooks need setup in each repository.
@@ -22,7 +22,7 @@ Output from blocked commands, setup and the audit, including your git name and e
 
 They live in `.git/plainhand-hooks`, and `core.hooksPath` points there. Existing hooks run first. Run setup again if you add a hook, move the repository, or a hook manager such as husky resets `core.hooksPath`.
 
-To uninstall: `git config --unset core.hooksPath`, or set it back to the value of `git config plainhand.previousHooks` if there is one.
+To uninstall: `git config --unset core.hooksPath`, or set it back to the value of `git config plainhand.previousHooks` if there is one. Then remove the `attribution` key and the exclude lines.
 
 ## Limits
 

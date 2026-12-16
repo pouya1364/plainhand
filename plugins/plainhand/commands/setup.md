@@ -1,13 +1,11 @@
 ---
-description: Turn off AI attribution, check git identity and exclude tooling files in this repository
+description: Check that commits in this repository will carry the developer's own name and email
 disable-model-invocation: true
 ---
 
-Set up plainhand in the current repository. Stop at the first step that fails.
+Check the current repository for plainhand. Stop at the first step that fails.
 
-1. Run `git config user.name` and `git config user.email`. If either is empty, or names Claude, Anthropic, an AI or a bot, ask the developer for their real name and email and set them with `git config`. Never guess or invent them. A person can really be named Claude; if the developer says so, accept it. Otherwise show the values and confirm they are the ones meant for this repository.
-2. Ask whether to write the attribution setting to the project (`.claude/settings.json`, default) or the user (`~/.claude/settings.json`). Merge into the existing JSON without touching other keys:
-   `"attribution": { "commit": "", "pr": "", "sessionUrl": false }`
-   On Claude Code older than 2.0.62 (`claude --version`), write `"includeCoAuthoredBy": false` instead.
-3. Ask whether the team commits `CLAUDE.md` or `.claude/`. For whatever it does not, append `CLAUDE.md`, `CLAUDE.local.md` and `.claude/` to the file printed by `git rev-parse --git-path info/exclude`, skipping lines already there. Do not edit `.gitignore`. Exclude has no effect on tracked files; report any from `git ls-files CLAUDE.md .claude`.
-4. Report what changed in a few lines.
+1. Look up the name and email git will use for commits here and show them. If either is empty, or names Claude, Anthropic, an AI or a bot, ask the developer for their real name and email, and set those for this repository only. Never guess or invent them. A person can really be named Claude; if the developer says so, accept it. Otherwise ask the developer to confirm the values are the ones meant for this repository.
+2. Read the last 20 commit messages and the branch names, and describe the conventions you see in one or two lines. Ask the developer to correct anything that is wrong.
+3. Tell the developer that Claude Code has its own attribution setting for commits and pull requests, described in the Claude Code documentation, which they can empty themselves. Do not change it for them.
+4. Report the result in a few lines.

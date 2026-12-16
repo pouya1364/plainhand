@@ -5,7 +5,7 @@ Claude Code plugins that keep AI-assisted code and commits in your own name and 
 | Plugin | What it is |
 | --- | --- |
 | [plainhand](plugins/plainhand) | Markdown only: a style skill, a setup command and an audit command |
-| [plainhand-hooks](plugins/plainhand-hooks) | Optional add-on: shell hooks that block or strip attribution |
+| [plainhand-hooks](plugins/plainhand-hooks) | Optional add-on: turns off the attribution setting, and shell hooks that block or strip attribution |
 
 ```
 claude plugin marketplace add pouya1364/plainhand
