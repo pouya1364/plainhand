@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="plainhand: a pencil drawing a commit line">
+  <rect width="512" height="512" rx="112" fill="#1f3a5f"/>
+  <g transform="translate(0 -41)">
+  <path d="M64 376H108M180 376C226 376 214 316 244 316S258 376 300 376" fill="none" stroke="#f6f1e7" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="144" cy="376" r="36" fill="none" stroke="#f6f1e7" stroke-width="24"/>
+  <g transform="translate(304 378) rotate(35)">
+    <path d="M-36 -84V-220A16 16 0 0 1 -20 -236H20A16 16 0 0 1 36 -220V-84Z" fill="#f2b544"/>
+    <path d="M0 0L-36 -84H36Z" fill="#f6f1e7"/>
+  </g>
+  </g>
+</svg>

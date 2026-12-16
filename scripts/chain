@@ -1,0 +1,20 @@
+#!/bin/sh
+# Installed under each hook name: runs the repo's previous hook, then the plainhand check.
+name=${0##*/}
+here=$(dirname "$0")
+prev=$(git config --path plainhand.previousHooks) || prev="$(git rev-parse --git-common-dir)/hooks"
+old="$prev/$name"
+
+case $name in
+  commit-msg)
+    if [ -x "$old" ]; then "$old" "$@" || exit; fi
+    exec sh "$here/plainhand-commit-msg" "$@" ;;
+  pre-push)
+    refs=$(mktemp) || exit 1
+    trap 'rm -f "$refs"' EXIT
+    cat > "$refs"
+    if [ -x "$old" ]; then "$old" "$@" < "$refs" || exit; fi
+    sh "$here/plainhand-pre-push" "$@" < "$refs" ;;
+  *)
+    if [ -x "$old" ]; then exec "$old" "$@"; fi ;;
+esac

@@ -1,0 +1,8 @@
+{
+  "name": "plainhand",
+  "version": "0.1.0",
+  "description": "Keep AI-assisted code and commits in the developer's own name and style.",
+  "author": { "name": "Pouya Amani" },
+  "license": "MIT",
+  "icon": "./assets/icon.png"
+}

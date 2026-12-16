@@ -1,0 +1,6 @@
+{
+  "name": "plainhand",
+  "description": "Marketplace for the plainhand plugin.",
+  "owner": { "name": "pouya1364" },
+  "plugins": [{ "name": "plainhand", "source": "./" }]
+}
