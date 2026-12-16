@@ -1,0 +1,15 @@
+{
+  "name": "plainhand",
+  "version": "0.1.0",
+  "description": "Turns off Claude attribution in commits and pull requests, checks the developer's git identity, and matches the repository's code style.",
+  "author": {
+    "name": "Pouya Amani"
+  },
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "homepage": "https://github.com/pouya1364/plainhand",
+  "repository": "https://github.com/pouya1364/plainhand",
+  "documentationUrl": "https://github.com/pouya1364/plainhand/blob/main/plugins/plainhand/README.md",
+  "supportUrl": "https://github.com/pouya1364/plainhand/issues",
+  "privacyPolicyUrl": "https://github.com/pouya1364/plainhand/blob/main/plugins/plainhand/PRIVACY.md"
+}

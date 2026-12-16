@@ -1,6 +1,9 @@
 {
   "name": "plainhand",
-  "description": "Marketplace for the plainhand plugin.",
+  "description": "Keep commits and code in the developer's own name and style.",
   "owner": { "name": "pouya1364" },
-  "plugins": [{ "name": "plainhand", "source": "./" }]
+  "plugins": [
+    { "name": "plainhand", "source": "./plugins/plainhand" },
+    { "name": "plainhand-hooks", "source": "./plugins/plainhand-hooks" }
+  ]
 }

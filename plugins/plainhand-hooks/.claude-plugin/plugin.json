@@ -1,0 +1,11 @@
+{
+  "name": "plainhand-hooks",
+  "version": "0.1.0",
+  "description": "Optional add-on to plainhand: command and git hooks that block or strip Claude attribution in commits, pushes and pull requests.",
+  "author": {
+    "name": "Pouya Amani"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/pouya1364/plainhand",
+  "repository": "https://github.com/pouya1364/plainhand"
+}
