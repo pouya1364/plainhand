@@ -33,19 +33,19 @@ Codex:
 
 Setup changes one thing, and only if you ask for it: the git name and email of the current repository, when they are missing or wrong. The audit changes nothing.
 
-Claude Code also has its own attribution setting for commits and pull requests. The plugin points it out but does not change it.
+Your coding agent may also have its own attribution setting for commits and pull requests. The plugin points it out but does not change it.
 
 See the [privacy policy](PRIVACY.md).
 
 ## Limits
 
-- The skill and audit are instructions to Claude. Nothing blocks a commit or push, so review before you push.
-- Commits made outside Claude Code are not changed.
+- The skill and audit are instructions to the agent. Nothing blocks a commit or push, so review before you push.
+- Commits made outside the agent are not changed.
 - Past commits and pull requests stay as they are until you change them. Rewriting pushed history needs coordination with everyone who has the branch.
 
 ## Troubleshooting
 
-If attribution still appears, empty the attribution setting in Claude Code, then run `/plainhand:audit`.
+If attribution still appears, turn off your coding agent's attribution setting, then run `/plainhand:audit`.
 
 Report bugs and security problems on the [issue tracker](https://github.com/pouya1364/plainhand/issues).
 
