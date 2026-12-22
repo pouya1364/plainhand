@@ -2,6 +2,13 @@
   "name": "plainhand",
   "version": "0.1.1",
   "description": "Keeps AI attribution out of commits and pull requests, checks the developer's git identity, and matches the repository's code style.",
+  "author": {
+    "name": "Pouya Amani",
+    "url": "https://github.com/pouya1364"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/pouya1364/plainhand",
+  "repository": "https://github.com/pouya1364/plainhand",
   "keywords": [
     "git",
     "commits",
