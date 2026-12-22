@@ -1,0 +1,13 @@
+{
+  "name": "plainhand-hooks",
+  "version": "0.1.0",
+  "description": "Optional add-on to plainhand: command and git hooks that block or strip AI attribution in commits, pushes and pull requests.",
+  "keywords": ["git", "hooks", "commits", "attribution"],
+  "interface": {
+    "displayName": "plainhand hooks",
+    "shortDescription": "Blocks AI attribution in commits and pushes.",
+    "developerName": "Pouya Amani",
+    "category": "Coding",
+    "websiteUrl": "https://github.com/pouya1364/plainhand"
+  }
+}

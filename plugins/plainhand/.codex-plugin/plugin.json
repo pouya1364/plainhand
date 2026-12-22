@@ -1,0 +1,15 @@
+{
+  "name": "plainhand",
+  "version": "0.1.1",
+  "description": "Keeps AI attribution out of commits and pull requests, checks the developer's git identity, and matches the repository's code style.",
+  "keywords": ["git", "commits", "attribution", "code-style"],
+  "interface": {
+    "displayName": "plainhand",
+    "shortDescription": "Your own name and style on every commit.",
+    "developerName": "Pouya Amani",
+    "category": "Coding",
+    "websiteUrl": "https://github.com/pouya1364/plainhand",
+    "privacyPolicyUrl": "https://github.com/pouya1364/plainhand/blob/main/plugins/plainhand/PRIVACY.md",
+    "logo": "./.claude-plugin/icon.png"
+  }
+}
