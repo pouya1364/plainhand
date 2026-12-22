@@ -1,6 +1,6 @@
 # plainhand
 
-A Claude Code plugin that keeps AI-assisted code and commits in your own name and style. It asks Claude to leave its attribution out of commits and pull requests, and to follow your repository's conventions.
+A plugin for Claude Code and Codex that keeps AI-assisted code and commits in your own name and style. It asks the agent to leave its attribution out of commits and pull requests, and to follow your repository's conventions.
 
 The plugin is a set of Markdown instructions and contains no programs.
 
