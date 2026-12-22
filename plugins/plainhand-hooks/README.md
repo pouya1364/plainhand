@@ -2,6 +2,17 @@
 
 Optional add-on to [plainhand](../plainhand). It enforces with shell hooks what plainhand asks of Claude.
 
+## Install
+
+Claude Code:
+
+    /plugin install plainhand-hooks --marketplace pouya1364/plainhand
+
+Codex (the hooks ask for your approval before they run):
+
+    codex plugin marketplace add pouya1364/plainhand
+    codex plugin add plainhand-hooks@plainhand
+
 ## What it runs
 
 Everything is POSIX shell in `scripts/`. Nothing is downloaded and the scripts make no network requests.

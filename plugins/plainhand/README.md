@@ -4,6 +4,17 @@ A Claude Code plugin that keeps AI-assisted code and commits in your own name an
 
 The plugin is a set of Markdown instructions and contains no programs.
 
+## Install
+
+Claude Code:
+
+    /plugin install plainhand --marketplace pouya1364/plainhand
+
+Codex:
+
+    codex plugin marketplace add pouya1364/plainhand
+    codex plugin add plainhand@plainhand
+
 ## What it does
 
 | Part | Effect |
