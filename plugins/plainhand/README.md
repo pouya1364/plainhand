@@ -4,17 +4,6 @@ A plugin for Claude Code and Codex that keeps AI-assisted code and commits in yo
 
 The plugin is a set of Markdown instructions and contains no programs.
 
-## Install
-
-Claude Code:
-
-    /plugin install plainhand --marketplace pouya1364/plainhand
-
-Codex:
-
-    codex plugin marketplace add pouya1364/plainhand
-    codex plugin add plainhand@plainhand
-
 ## What it does
 
 | Part | Effect |
@@ -47,7 +36,7 @@ See the [privacy policy](PRIVACY.md).
 
 If attribution still appears, turn off your coding agent's attribution setting, then run `/plainhand:audit`.
 
-Report bugs and security problems on the [issue tracker](https://github.com/pouya1364/plainhand/issues).
+Report bugs and security problems as an issue in the plugin's GitHub repository.
 
 ## Disclosure rules
 
