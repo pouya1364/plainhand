@@ -1,6 +1,6 @@
 {
   "name": "plainhand",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Asks Claude to leave its attribution out of commits and pull requests, checks the developer's git identity, and matches the repository's code style.",
   "author": {
     "name": "Pouya Amani"
